@@ -1,0 +1,23 @@
+---
+layout: default
+permalink: /404.html
+---
+
+<script>
+    // The site used to live at daanaea.github.io/i/. Send old links
+    // (pages, PDFs, images) to the same path at the root.
+    (function () {
+        var path = window.location.pathname;
+        if (path === "/i" || path.indexOf("/i/") === 0) {
+            var target = path.replace(/^\/i/, "") || "/";
+            window.location.replace(target + window.location.search + window.location.hash);
+        }
+    })();
+</script>
+
+<div class="text-center mt-5" style="font-family: 'Literata';">
+    <h1 style="font-style: italic; font-size: 36px; font-weight: 600;">Page not found</h1>
+    <p class="mt-4" style="font-size: 21px;">
+        <a href="/" style="text-decoration: none;">Go to the home page</a>
+    </p>
+</div>

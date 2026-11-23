@@ -1,5 +1,6 @@
 ---
 layout: post
+redirect_from: /i/2024/08/07/bike-share-geodata-with-folium.html
 author: Sardaana
 title: "Analyzing Bike-Sharing Service Geographic Data with Folium"
 description: "Define differences between casual riders and annual members to design a marketing strategy for effective user conversion." # make a short desc on top

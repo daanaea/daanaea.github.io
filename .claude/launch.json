@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "jekyll",
+      "runtimeExecutable": "/bin/bash",
+      "runtimeArgs": [
+        "-lc",
+        "export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8; exec bundle exec jekyll serve --port 4000 --livereload --destination /private/tmp/claude-501/-Users-sardaanaeginova-sardaanaeginova-github-io/e11a4c5f-13a5-4c94-8adf-40d6ea889250/scratchpad/site"
+      ],
+      "port": 4000
+    }
+  ]
+}
