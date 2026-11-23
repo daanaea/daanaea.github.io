@@ -4,6 +4,8 @@ redirect_from: /i/
 ---
 
 <style>
+    /* Home intro reads as short left-aligned lines rather than justified prose */
+    .home-intro .prose { text-align: left; }
     .shelf svg { user-select: none; -webkit-user-select: none; }
     .shelf .static { cursor: not-allowed; }
     /* Released books snap into their slot with a small magnetic overshoot */
@@ -14,7 +16,7 @@ redirect_from: /i/
     .shelf svg.no-anim .draggable-group { transition: none; }
 </style>
 
-<nav class="navbar navbar-expand-lg navbar-light ">
+<nav class="navbar navbar-expand navbar-light ">
     <div class="container-fluid ">
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
@@ -28,13 +30,10 @@ redirect_from: /i/
                     <a class="nav-link ps-5" href="pursuits.html" style="font-family: 'Literata'; font-size: 21px;">Pursuits</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link ps-5" href="projects.html" style="font-family: 'Literata'; font-size: 21px;">Teaching</a>
-                </li>
-                <li class="nav-item">
                     <a class="nav-link ps-5" href="coursework.html" style="font-family: 'Literata'; font-size: 21px;">Coursework</a>
                 </li>
                 <li class="nav-item">
-                    <a class="ps-5 pe-5" href="assets/resume/Sardaana_Eginova_oct25.pdf">
+                    <a class="ps-5 pe-5" href="assets/resume/Sardaana_Eginova_nov26.pdf">
                         <button class="btn btn-outline-dark me-2" type="button" style="font-family: 'Literata'; font-size: 21px;">
                             Resume
                         </button>
@@ -45,10 +44,9 @@ redirect_from: /i/
     </div>
 </nav>
 
-<div class="page">
+<div class="page home-intro">
     <h1 class="page-header">Sardaana Eginova</h1>
-    <p class="prose">I am an avid book reader and a data scientist.</p>
-    <p class="prose">I did undergrad at UC Berkeley in Computer Science and Data Science with emphasis on Applied Math.</p>
+    <p class="prose">I am an avid book reader.</p>
     <p class="prose">I am originally from Yakutsk, Siberia.</p>
 </div>
 
@@ -61,25 +59,25 @@ redirect_from: /i/
 
             <!-- Полка -->
             <g class="static">
-                <path d="M1260 323.129L1298 256.629L38 256.129L0 322.629L1260 323.129Z" fill="#400000"/>
+                <path d="M1260 323.129L1298 256.629L38 256.129L0 322.629L1260 323.129Z" class="shelf-top"/>
                 <g>
-                    <rect y="322.629" width="1260" height="99" fill="#2E0303"/>
+                    <rect y="322.629" width="1260" height="99" class="shelf-front"/>
                 </g>
             </g>
 
             <!-- Books, shifted so the row sits in the middle of the shelf -->
             <g class="book-row" transform="translate(195 0)">
             <!-- Книга 1 -->
-            <g class="draggable-group">
-                <rect x="139" y="131.629" width="76" height="191" fill="#1F06FF"/>
-                <path d="M215 131.258L253 64.6291V256L215 322.629V131.258Z" fill="#1100AB"/>
-                <path d="M215 131.629L253 65.1291H177L139 131.629H215Z" fill="#BFD8FF"/>
+            <g class="draggable-group book book--blue">
+                <rect x="139" y="131.629" width="76" height="191" class="book-front"/>
+                <path d="M215 131.258L253 64.6291V256L215 322.629V131.258Z" class="book-side"/>
+                <path d="M215 131.629L253 65.1291H177L139 131.629H215Z" class="book-top"/>
                 <text id="scrambleText1"
                     transform="translate(100,100) rotate(270)"
                     x="-210" y="70"
                     font-family="Arial"
                     style="font-weight: 900;"
-                    font-size="20" fill="#FFFFFF">
+                    font-size="20" class="book-text">
                     War and Peace
                 </text>
                 <text
@@ -87,22 +85,22 @@ redirect_from: /i/
                     x="-210" y="95"
                     font-family="Arial"
                     style="font-weight: 100;"
-                    font-size="20" fill="#FFFFFF">
+                    font-size="20" class="book-text">
                     Leo Tolstoy
                 </text>
             </g>
             
             <!-- Книга 2 -->
-            <g class="draggable-group">
-                <rect x="305" y="80.6291" width="76" height="242" fill="#1F06FF"/>
-                <path d="M381 80.6291L419 14V256L381 322.629V80.6291Z" fill="#1100AB"/>
-                <path d="M381 80.6291L419 14.1291H343L305 80.6291H381Z" fill="#BFD8FF"/>
+            <g class="draggable-group book book--red" data-shift-y="1.5">
+                <rect x="305" y="80.6291" width="76" height="242" class="book-front"/>
+                <path d="M381 80.6291L419 14V256L381 322.629V80.6291Z" class="book-side"/>
+                <path d="M381 80.6291L419 14.1291H343L305 80.6291H381Z" class="book-top"/>
                 <text id="scrambleText2"
                     transform="translate(100,100) rotate(270)"
                     x="-210" y="235"
                     font-family="Arial"
                     style="font-weight: 900;"
-                    font-size="20" fill="#FFFFFF">
+                    font-size="20" class="book-text">
                     Essays
                 </text>
                 <text
@@ -110,22 +108,22 @@ redirect_from: /i/
                     x="-210" y="260"
                     font-family="Arial"
                     style="font-weight: 100;"
-                    font-size="20" fill="#FFFFFF">
+                    font-size="20" class="book-text">
                     Michel de Montaigne
                 </text>
             </g>
             
             <!-- Книга 3 -->
-            <g class="draggable-group">
-                <rect x="481" y="131.629" width="76" height="191" fill="#1F06FF"/>
-                <path d="M557 131.258L595 64.6291V256L557 322.629V131.258Z" fill="#1100AB"/>
-                <path d="M557 131.629L595 65.1291H519L481 131.629H557Z" fill="#BFD8FF"/>
+            <g class="draggable-group book book--blue" data-shift-y="0.5">
+                <rect x="481" y="131.629" width="76" height="191" class="book-front"/>
+                <path d="M557 131.258L595 64.6291V256L557 322.629V131.258Z" class="book-side"/>
+                <path d="M557 131.629L595 65.1291H519L481 131.629H557Z" class="book-top"/>
                 <text id="scrambleText3"
                     transform="translate(100,100) rotate(270)"
                     x="-210" y="410"
                     font-family="Arial"
                     style="font-weight: 900;"
-                    font-size="20" fill="#FFFFFF">
+                    font-size="20" class="book-text">
                     Sapiens
                 </text>
                 <text
@@ -133,22 +131,22 @@ redirect_from: /i/
                     x="-210" y="435"
                     font-family="Arial"
                     style="font-weight: 100;"
-                    font-size="20" fill="#FFFFFF">
+                    font-size="20" class="book-text">
                     Y. N. Harari
                 </text>
             </g>
 
             <!-- Книга 4 -->
-            <g class="draggable-group">
-                <rect x="655" y="90.6291" width="76" height="232" fill="#1F06FF"/>
-                <path d="M731 90.6291L769 24V256L731 322.629V90.6291Z" fill="#1100AB"/>
-                <path d="M731 90.6291L769 24.1291H693L655 90.6291H731Z" fill="#BFD8FF"/>
+            <g class="draggable-group book book--blue">
+                <rect x="655" y="90.6291" width="76" height="232" class="book-front"/>
+                <path d="M731 90.6291L769 24V256L731 322.629V90.6291Z" class="book-side"/>
+                <path d="M731 90.6291L769 24.1291H693L655 90.6291H731Z" class="book-top"/>
                 <text id="scrambleText4"
                     transform="translate(100,100) rotate(270)"
                     x="-210" y="585"
                     font-family="Arial"
                     style="font-weight: 900;"
-                    font-size="20" fill="#FFFFFF">
+                    font-size="20" class="book-text">
                     The Selfish Gene
                 </text>
                 <text
@@ -156,7 +154,7 @@ redirect_from: /i/
                     x="-210" y="610"
                     font-family="Arial"
                     style="font-weight: 100;"
-                    font-size="20" fill="#FFFFFF">
+                    font-size="20" class="book-text">
                     Richard Dawkins
                 </text>
             </g>
@@ -191,19 +189,28 @@ redirect_from: /i/
             var row = svg && svg.querySelector('.book-row');
             if (!row || !window.DOMPoint) return;
 
-            var SLOT0 = 67, SLOT = 150, SLOTS = 8;  // slot positions (x of a book's front edge)
-            var GAP = 116;                          // closest two books can stand while pushed together
+            var COVER = 76;                         // width of a book's front cover (the rectangle with the title)
+            var SLOT0 = 60, SLOT = COVER, SLOTS = 15; // slot positions (x of a book's front edge); neighbouring covers touch
+            var GAP = COVER;                        // books can be pushed until their front covers touch
             var MIN = SLOT0, MAX = SLOT0 + SLOT * (SLOTS - 1);
             var LIFT = -12;                         // the held book rises a little off the shelf
 
             var shift = row.transform.baseVal.consolidate();
             var rowX = shift ? shift.matrix.e : 0;
             var books = Array.prototype.map.call(row.querySelectorAll('.draggable-group'), function (el) {
-                return { el: el, base: rowX + el.querySelector('rect').x.baseVal.value, x: 0 };
+                return { el: el, base: rowX + el.querySelector('rect').x.baseVal.value, x: 0,
+                         dy: parseFloat(el.getAttribute('data-shift-y')) || 0 };  // optional per-book vertical nudge
             }).sort(function (a, b) { return a.base - b.base; });
 
             function place(b, lift) {
-                b.el.style.transform = 'translate(' + (b.x - b.base) + 'px, ' + (lift || 0) + 'px)';
+                b.el.style.transform = 'translate(' + (b.x - b.base) + 'px, ' + ((lift || 0) + b.dy) + 'px)';
+            }
+
+            // Draw books left to right, so each cover sits in front of the side of the book to its left.
+            function restack() {
+                var order = Array.prototype.slice.call(row.children);
+                var same = books.every(function (b, k) { return order[k] === b.el; });
+                if (!same) books.forEach(function (b) { row.appendChild(b.el); });
             }
 
             function snap() {
@@ -212,6 +219,7 @@ redirect_from: /i/
                 for (var i = 0; i < n; i++) slots[i] = Math.max(slots[i], i ? slots[i - 1] + 1 : 0);
                 for (var j = n - 1; j >= 0; j--) slots[j] = Math.min(slots[j], j < n - 1 ? slots[j + 1] - 1 : SLOTS - 1);
                 books.forEach(function (b, k) { b.x = SLOT0 + slots[k] * SLOT; place(b); });
+                restack();
             }
 
             function swap(i, j) { var t = books[i]; books[i] = books[j]; books[j] = t; }
@@ -246,7 +254,6 @@ redirect_from: /i/
                     e.preventDefault();
                     held = books.indexOf(b);
                     grab = toSvgX(e) - b.x;
-                    row.appendChild(b.el);          // draw the held book in front of the others
                     b.el.classList.add('held');
                     svg.classList.add('dragging');
                     place(b, LIFT);
@@ -258,6 +265,7 @@ redirect_from: /i/
                 if (held < 0) return;
                 held = push(held, toSvgX(e) - grab);
                 books.forEach(function (b, k) { place(b, k === held ? LIFT : 0); });
+                restack();
             });
 
             function drop() {
@@ -270,11 +278,13 @@ redirect_from: /i/
             svg.addEventListener('pointerup', drop);
             svg.addEventListener('pointercancel', drop);
 
-            // Start with the books centred in the middle slots, without animating there.
-            var first = Math.round((SLOTS - books.length) / 2);
-            books.forEach(function (b, k) { b.x = SLOT0 + (first + k) * SLOT; });
+            // Starting slots, left to right (War and Peace, Essays, Sapiens, The Selfish Gene).
+            // The Selfish Gene starts one slot apart from the others. Placed without animating.
+            var START = [5, 6, 7, 9];
+            books.forEach(function (b, k) { b.x = SLOT0 + START[k] * SLOT; });
             svg.classList.add('no-anim');
             books.forEach(function (b) { place(b); });
+            restack();
             requestAnimationFrame(function () {
                 requestAnimationFrame(function () { svg.classList.remove('no-anim'); });
             });

@@ -5,13 +5,13 @@
  */
 
 /* Content column */
-.page { width: 60%; max-width: 860px; margin: 0 auto; font-family: 'Literata'; color: #212529; }
+.page { width: 60%; max-width: 860px; margin: 0 auto; font-family: 'Literata'; color: var(--text); }
 .page a { text-decoration: none; }
 @media (max-width: 992px) { .page { width: 88%; } }
 
 /* Section headers: italic, with a thin rule underneath (e.g. "Experience") */
 .page h2,
-.page .page-header { font-family: 'Literata'; font-size: 26px; font-style: italic; font-weight: 600; line-height: 1.2; margin: 52px 0 4px; padding-bottom: 8px; border-bottom: 1px solid #dee2e6; }
+.page .page-header { font-family: 'Literata'; font-size: 26px; font-style: italic; font-weight: 600; line-height: 1.2; margin: 52px 0 4px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
 .page > h2:first-child,
 .page > .page-header:first-child { margin-top: 36px; }
 
@@ -27,10 +27,48 @@
 .page .entry { margin-top: 22px; }
 .page .entry-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 16px; }
 .page .org { font-size: 21px; font-weight: 600; }
-.page .role { font-size: 19px; color: #444; }
-.page .when { font-size: 17px; color: #6c757d; white-space: nowrap; }
-.page .entry p { font-size: 19px; color: #333; margin: 6px 0 0; }
+.page .role { font-size: 19px; color: var(--text-soft); }
+.page .when { font-size: 17px; color: var(--text-muted); white-space: nowrap; }
+.page .entry p { font-size: 19px; color: var(--text-body); margin: 6px 0 0; }
 
 /* Bulleted lists (awards, teaching roles) */
 .page ul.list { font-size: 19px; padding-left: 22px; margin-top: 12px; }
 .page ul.list li { margin-top: 6px; }
+
+/*
+ * Phones (layout modeled on isaacong.me): one column with 20px side margins,
+ * the nav kept as a single row of small links at the top, left-aligned text.
+ * The nav's inline font sizes and Bootstrap padding classes need !important to override.
+ */
+@media (max-width: 576px) {
+    .page { width: auto; max-width: none; margin-left: 20px; margin-right: 20px; }
+
+    .navbar { padding: 0 20px; }
+    .navbar .container-fluid { padding: 0; }
+    .navbar .navbar-collapse { justify-content: flex-start !important; }
+    .navbar .navbar-nav { width: 100%; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 8px; margin-top: 20px !important; }
+    .navbar .nav-link,
+    .navbar .btn { font-size: 13px !important; }
+    .navbar .nav-link { padding: 0 !important; }
+    .navbar .ps-5 { padding-left: 0 !important; }
+    .navbar .pe-5 { padding-right: 0 !important; }
+    .navbar .btn { padding: 1px 8px; margin: 0 !important; }
+
+    .page h2,
+    .page .page-header { font-size: 20px; margin-top: 36px; }
+    .page > h2:first-child,
+    .page > .page-header:first-child { margin-top: 28px; }
+    .page h4 { font-size: 16px; }
+    .page p,
+    .page li { font-size: 15px; line-height: 1.6; }
+    .page .prose { font-size: 15px; line-height: 1.6; text-align: left; margin-top: 12px; }
+    .page .org { font-size: 16px; }
+    .page .role { font-size: 15px; }
+    .page .when { font-size: 13px; }
+    .page .entry p,
+    .page ul.list { font-size: 15px; }
+
+    footer span { font-size: 13px; }
+    footer .nav { justify-content: flex-start !important; }
+    footer .nav li:first-child { margin-left: 0 !important; }
+}
