@@ -3,6 +3,17 @@ layout: default
 redirect_from: /i/
 ---
 
+<style>
+    .shelf svg { user-select: none; -webkit-user-select: none; }
+    .shelf .static { cursor: not-allowed; }
+    /* Released books snap into their slot with a small magnetic overshoot */
+    .shelf .draggable-group { cursor: grab; touch-action: none; transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+    /* While dragging, pushed books follow closely; the held book follows the pointer exactly */
+    .shelf svg.dragging .draggable-group { transition: transform 90ms ease-out; }
+    .shelf svg .draggable-group.held { cursor: grabbing; transition: none; }
+    .shelf svg.no-anim .draggable-group { transition: none; }
+</style>
+
 <nav class="navbar navbar-expand-lg navbar-light ">
     <div class="container-fluid ">
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
@@ -12,6 +23,9 @@ redirect_from: /i/
             <ul class="mt-3 navbar-nav">
                 <li class="nav-item">
                     <a class="nav-link active ps-5" href="index.html" style="font-family: 'Literata'; font-size: 21px; font-weight: 600;">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link ps-5" href="pursuits.html" style="font-family: 'Literata'; font-size: 21px;">Pursuits</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link ps-5" href="projects.html" style="font-family: 'Literata'; font-size: 21px;">Teaching</a>
@@ -30,58 +44,125 @@ redirect_from: /i/
         </div>
     </div>
 </nav>
-  
-<h1 class="text-center mt-5" style="font-family: 'Literata'; font-style: italic; font-size: 36px; font-weight: 600;">
-    Sardaana Eginova
-</h1>
+
+<div class="page">
+    <h1 class="page-header">Sardaana Eginova</h1>
+    <p class="prose">I am an avid book reader and a data scientist.</p>
+    <p class="prose">I did undergrad at UC Berkeley in Computer Science and Data Science with emphasis on Applied Math.</p>
+    <p class="prose">I am originally from Yakutsk, Siberia.</p>
+</div>
 
 <div class="border-0 mt-3" style="height: 100%;">
-    <div class="w-100 d-flex justify-content-center">
-        <div class="align-self-center" style="width: 60%;">
-            <p class="mt-4" style="font-family: 'Literata'; font-size: 21px; text-align: justify;">
-                I am a senior at UC Berkeley, double majoring in Computer Science and Data Science with emphasis on Applied Math.
-                I am originally from Yakutsk, Russia. It gets -55 degrees Celsius in my hometown.
-                <br> <br>
-                My research interests are ML at scale, interpretability, and optimization.
-                Previously, I had a privilege of being part of several research labs at UC Berkeley: BAIR [<a href="http://www-cad.eecs.berkeley.edu/~keutzer/" style="text-decoration: none;">Keutzer group</a>, low resource Asian languages machine translation],
-                Sky Lab [<a href="https://gorilla.cs.berkeley.edu/" style="text-decoration: none;">Gorilla</a>, BFCLv3 web-search 100 Q&A benchmark],
-                SWARM Lab [<a href="https://people.eecs.berkeley.edu/~gopala/" style="text-decoration: none;">Speech group</a>, decoder-only transformers causal tracing],
-                and <a href="https://rijoferreiralab.com/" style="text-decoration: none;">Rijo-Ferreira Lab</a> [RNA sequencing for cyclic genes].
-                <br> <br>
-                I am also happy to share that I am part of Machine Learning @ Berkeley, SAAS, and Cal Hacks student-run clubs. 
-                <br> <br>
-                In my free time, I love learning new card games, reading (currently) non-fiction on biology and genes, and walking around SF.
-            </p>
+    <div class="shelf page" style="margin-top: 24px;">
+        <!-- Bookshelf: blue books are draggable (makeDraggable in assets/js/main.js) -->
+        <svg width="1298" height="422" style="display: block; width: 100%; height: auto; max-width: 1298px; margin: 0 auto;"
+                viewBox="0 0 1298 422" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
 
-        </div>
-    </div>
+            <!-- Полка -->
+            <g class="static">
+                <path d="M1260 323.129L1298 256.629L38 256.129L0 322.629L1260 323.129Z" fill="#400000"/>
+                <g>
+                    <rect y="322.629" width="1260" height="99" fill="#2E0303"/>
+                </g>
+            </g>
 
-    <div style="margin: auto; width: 80%;">
-        <!-- Animated polka.svg -->
-        <object data="assets/svg/polka.svg" type="image/svg+xml" width="100%" height="400" id="polka-svg-main">
-            <img src="assets/svg/polka.svg" alt="Animated bookshelf">
-        </object>
-        <!-- <script>
-            // Initialize ScrambleText for SVG when loaded
-            document.getElementById('polka-svg-main').addEventListener('load', function() {
-                var svgDoc = this.contentDocument;
-                if (svgDoc) {
-                    // Find all text elements with scrambleText class or id
-                    var scrambleElements = svgDoc.querySelectorAll('[id*="scrambleText"], .scramble-text');
-                    scrambleElements.forEach(function(element) {
-                        new ScrambleText(element, {
-                            timeOffset: 100,
-                            chars: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
-                        });
-                    });
-                    
-                    // Enable draggable functionality for the SVG
-                    makeDraggable({target: svgDoc.documentElement});
-                }
-            });
-        </script> -->
+            <!-- Books, shifted so the row sits in the middle of the shelf -->
+            <g class="book-row" transform="translate(195 0)">
+            <!-- Книга 1 -->
+            <g class="draggable-group">
+                <rect x="139" y="131.629" width="76" height="191" fill="#1F06FF"/>
+                <path d="M215 131.258L253 64.6291V256L215 322.629V131.258Z" fill="#1100AB"/>
+                <path d="M215 131.629L253 65.1291H177L139 131.629H215Z" fill="#BFD8FF"/>
+                <text id="scrambleText1"
+                    transform="translate(100,100) rotate(270)"
+                    x="-210" y="70"
+                    font-family="Arial"
+                    style="font-weight: 900;"
+                    font-size="20" fill="#FFFFFF">
+                    War and Peace
+                </text>
+                <text
+                    transform="translate(100,100) rotate(270)"
+                    x="-210" y="95"
+                    font-family="Arial"
+                    style="font-weight: 100;"
+                    font-size="20" fill="#FFFFFF">
+                    Leo Tolstoy
+                </text>
+            </g>
+            
+            <!-- Книга 2 -->
+            <g class="draggable-group">
+                <rect x="305" y="80.6291" width="76" height="242" fill="#1F06FF"/>
+                <path d="M381 80.6291L419 14V256L381 322.629V80.6291Z" fill="#1100AB"/>
+                <path d="M381 80.6291L419 14.1291H343L305 80.6291H381Z" fill="#BFD8FF"/>
+                <text id="scrambleText2"
+                    transform="translate(100,100) rotate(270)"
+                    x="-210" y="235"
+                    font-family="Arial"
+                    style="font-weight: 900;"
+                    font-size="20" fill="#FFFFFF">
+                    Essays
+                </text>
+                <text
+                    transform="translate(100,100) rotate(270)"
+                    x="-210" y="260"
+                    font-family="Arial"
+                    style="font-weight: 100;"
+                    font-size="20" fill="#FFFFFF">
+                    Michel de Montaigne
+                </text>
+            </g>
+            
+            <!-- Книга 3 -->
+            <g class="draggable-group">
+                <rect x="481" y="131.629" width="76" height="191" fill="#1F06FF"/>
+                <path d="M557 131.258L595 64.6291V256L557 322.629V131.258Z" fill="#1100AB"/>
+                <path d="M557 131.629L595 65.1291H519L481 131.629H557Z" fill="#BFD8FF"/>
+                <text id="scrambleText3"
+                    transform="translate(100,100) rotate(270)"
+                    x="-210" y="410"
+                    font-family="Arial"
+                    style="font-weight: 900;"
+                    font-size="20" fill="#FFFFFF">
+                    Sapiens
+                </text>
+                <text
+                    transform="translate(100,100) rotate(270)"
+                    x="-210" y="435"
+                    font-family="Arial"
+                    style="font-weight: 100;"
+                    font-size="20" fill="#FFFFFF">
+                    Y. N. Harari
+                </text>
+            </g>
 
-
+            <!-- Книга 4 -->
+            <g class="draggable-group">
+                <rect x="655" y="90.6291" width="76" height="232" fill="#1F06FF"/>
+                <path d="M731 90.6291L769 24V256L731 322.629V90.6291Z" fill="#1100AB"/>
+                <path d="M731 90.6291L769 24.1291H693L655 90.6291H731Z" fill="#BFD8FF"/>
+                <text id="scrambleText4"
+                    transform="translate(100,100) rotate(270)"
+                    x="-210" y="585"
+                    font-family="Arial"
+                    style="font-weight: 900;"
+                    font-size="20" fill="#FFFFFF">
+                    The Selfish Gene
+                </text>
+                <text
+                    transform="translate(100,100) rotate(270)"
+                    x="-210" y="610"
+                    font-family="Arial"
+                    style="font-weight: 100;"
+                    font-size="20" fill="#FFFFFF">
+                    Richard Dawkins
+                </text>
+            </g>
+            </g>
+            
+        </svg>
     </div>
 
     <!-- Cal Webring (https://calwebring.com) -->
@@ -93,7 +174,110 @@ redirect_from: /i/
         <a href="https://calwebring.com/next?current=https://daanaea.github.io" aria-label="Next site in Cal Webring">→</a>
     </div>
 
-
     <script src="assets/js/main.js">
+    </script>
+    <script>
+        new ScrambleText(document.getElementById("scrambleText1")).start();
+        new ScrambleText(document.getElementById("scrambleText2")).start();
+        new ScrambleText(document.getElementById("scrambleText3")).start();
+        new ScrambleText(document.getElementById("scrambleText4")).start();
+    </script>
+    <script>
+        // Bookshelf: books slide along the shelf, push the books they touch,
+        // hop over a neighbour when the pushed row is pinned against the end,
+        // and snap into evenly spaced slots when released.
+        (function () {
+            var svg = document.querySelector('.shelf svg');
+            var row = svg && svg.querySelector('.book-row');
+            if (!row || !window.DOMPoint) return;
+
+            var SLOT0 = 67, SLOT = 150, SLOTS = 8;  // slot positions (x of a book's front edge)
+            var GAP = 116;                          // closest two books can stand while pushed together
+            var MIN = SLOT0, MAX = SLOT0 + SLOT * (SLOTS - 1);
+            var LIFT = -12;                         // the held book rises a little off the shelf
+
+            var shift = row.transform.baseVal.consolidate();
+            var rowX = shift ? shift.matrix.e : 0;
+            var books = Array.prototype.map.call(row.querySelectorAll('.draggable-group'), function (el) {
+                return { el: el, base: rowX + el.querySelector('rect').x.baseVal.value, x: 0 };
+            }).sort(function (a, b) { return a.base - b.base; });
+
+            function place(b, lift) {
+                b.el.style.transform = 'translate(' + (b.x - b.base) + 'px, ' + (lift || 0) + 'px)';
+            }
+
+            function snap() {
+                var n = books.length;
+                var slots = books.map(function (b) { return Math.round((b.x - SLOT0) / SLOT); });
+                for (var i = 0; i < n; i++) slots[i] = Math.max(slots[i], i ? slots[i - 1] + 1 : 0);
+                for (var j = n - 1; j >= 0; j--) slots[j] = Math.min(slots[j], j < n - 1 ? slots[j + 1] - 1 : SLOTS - 1);
+                books.forEach(function (b, k) { b.x = SLOT0 + slots[k] * SLOT; place(b); });
+            }
+
+            function swap(i, j) { var t = books[i]; books[i] = books[j]; books[j] = t; }
+
+            // Move held book h toward x, pushing neighbours; returns h's new index in shelf order.
+            function push(h, x) {
+                x = Math.min(MAX, Math.max(MIN, x));
+                for (;;) {
+                    var n = books.length, j;
+                    var xs = books.map(function (b) { return b.x; });
+                    xs[h] = x;
+                    for (j = h - 1; j >= 0; j--) xs[j] = Math.min(xs[j], xs[j + 1] - GAP);
+                    if (xs[0] < MIN) { xs[0] = MIN; for (j = 1; j < n; j++) xs[j] = Math.max(xs[j], xs[j - 1] + GAP); }
+                    for (j = h + 1; j < n; j++) xs[j] = Math.max(xs[j], xs[j - 1] + GAP);
+                    if (xs[n - 1] > MAX) { xs[n - 1] = MAX; for (j = n - 2; j >= 0; j--) xs[j] = Math.min(xs[j], xs[j + 1] - GAP); }
+                    if (h > 0 && x < xs[h] - GAP / 2) { swap(h, h - 1); h--; continue; }
+                    if (h < n - 1 && x > xs[h] + GAP / 2) { swap(h, h + 1); h++; continue; }
+                    books.forEach(function (b, k) { b.x = xs[k]; });
+                    return h;
+                }
+            }
+
+            function toSvgX(e) {
+                return new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()).x;
+            }
+
+            var held = -1, grab = 0;
+
+            books.forEach(function (b) {
+                b.el.addEventListener('pointerdown', function (e) {
+                    if (held >= 0) return;
+                    e.preventDefault();
+                    held = books.indexOf(b);
+                    grab = toSvgX(e) - b.x;
+                    row.appendChild(b.el);          // draw the held book in front of the others
+                    b.el.classList.add('held');
+                    svg.classList.add('dragging');
+                    place(b, LIFT);
+                    svg.setPointerCapture(e.pointerId);
+                });
+            });
+
+            svg.addEventListener('pointermove', function (e) {
+                if (held < 0) return;
+                held = push(held, toSvgX(e) - grab);
+                books.forEach(function (b, k) { place(b, k === held ? LIFT : 0); });
+            });
+
+            function drop() {
+                if (held < 0) return;
+                books[held].el.classList.remove('held');
+                svg.classList.remove('dragging');
+                held = -1;
+                snap();
+            }
+            svg.addEventListener('pointerup', drop);
+            svg.addEventListener('pointercancel', drop);
+
+            // Start with the books centred in the middle slots, without animating there.
+            var first = Math.round((SLOTS - books.length) / 2);
+            books.forEach(function (b, k) { b.x = SLOT0 + (first + k) * SLOT; });
+            svg.classList.add('no-anim');
+            books.forEach(function (b) { place(b); });
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () { svg.classList.remove('no-anim'); });
+            });
+        })();
     </script>
 </div>

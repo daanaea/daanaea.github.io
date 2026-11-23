@@ -1,0 +1,36 @@
+/*
+ * Shared page layout and type, modeled on the Pursuits page.
+ * Wrap a page's content in <div class="page"> to get the same column,
+ * section headers, and text sizes as every other page.
+ */
+
+/* Content column */
+.page { width: 60%; max-width: 860px; margin: 0 auto; font-family: 'Literata'; color: #212529; }
+.page a { text-decoration: none; }
+@media (max-width: 992px) { .page { width: 88%; } }
+
+/* Section headers: italic, with a thin rule underneath (e.g. "Experience") */
+.page h2,
+.page .page-header { font-family: 'Literata'; font-size: 26px; font-style: italic; font-weight: 600; line-height: 1.2; margin: 52px 0 4px; padding-bottom: 8px; border-bottom: 1px solid #dee2e6; }
+.page > h2:first-child,
+.page > .page-header:first-child { margin-top: 36px; }
+
+/* Smaller sub-headers inside a section */
+.page h4 { font-family: 'Literata'; font-size: 21px; font-weight: 600; margin: 22px 0 8px; }
+
+/* Body text */
+.page p,
+.page li { font-size: 19px; }
+.page .prose { font-size: 21px; text-align: justify; margin-top: 22px; }
+
+/* Entries: a bold name, a lighter role, and dates on the right */
+.page .entry { margin-top: 22px; }
+.page .entry-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 16px; }
+.page .org { font-size: 21px; font-weight: 600; }
+.page .role { font-size: 19px; color: #444; }
+.page .when { font-size: 17px; color: #6c757d; white-space: nowrap; }
+.page .entry p { font-size: 19px; color: #333; margin: 6px 0 0; }
+
+/* Bulleted lists (awards, teaching roles) */
+.page ul.list { font-size: 19px; padding-left: 22px; margin-top: 12px; }
+.page ul.list li { margin-top: 6px; }
